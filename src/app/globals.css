@@ -1,0 +1,327 @@
+@import "tailwindcss";
+
+/* ------------------------------
+   CSS VARIABLES (Theme System)
+--------------------------------*/
+
+:root {
+
+  /* Colors */
+
+  --cream-bg: #F9F3E8;
+  --terracotta: #C25E3A;
+  --olive: #6B8E4C;
+  --slate: #4A5568;
+  --beige: #E5D9CC;
+  --sienna: #A7583C;
+  --cream-white: #FFF9F0;
+  --charcoal: #2D2A26;
+
+  /* Typography */
+
+  --font-main: var(--font-poppins);
+
+  /* Shadows (Skeuomorphic style) */
+
+  --shadow-soft:
+    0 6px 12px rgba(0,0,0,0.08),
+    0 2px 4px rgba(0,0,0,0.05);
+
+  --shadow-deep:
+    0 12px 30px rgba(0,0,0,0.15);
+
+  --shadow-inner:
+    inset 0 2px 4px rgba(0,0,0,0.08);
+
+  /* Border radius */
+
+  --radius: 14px;
+
+  /* Transition */
+
+  --transition: all 0.3s ease;
+
+}
+
+/* ------------------------------
+   BASE STYLES
+--------------------------------*/
+
+body {
+  background: var(--cream-bg);
+  color: var(--slate);
+  font-family: var(--font-main);
+  line-height: 1.6;
+}
+
+/* Container */
+
+.container-custom {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* ------------------------------
+   TYPOGRAPHY
+--------------------------------*/
+
+h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--charcoal);
+}
+
+h2 {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+h3 {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+p {
+  font-size: 18px;
+}
+
+/* Mobile */
+
+@media (max-width:768px){
+
+  h1{
+    font-size:36px;
+  }
+
+  h2{
+    font-size:28px;
+  }
+
+  h3{
+    font-size:20px;
+  }
+
+  p{
+    font-size:16px;
+  }
+
+}
+
+/* ------------------------------
+   BUTTONS
+--------------------------------*/
+
+.btn-primary{
+
+  background: var(--terracotta);
+  color: white;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-weight: 500;
+
+  box-shadow: var(--shadow-soft);
+
+  transition: var(--transition);
+}
+
+.btn-primary:hover{
+
+  background: var(--sienna);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-deep);
+
+}
+
+.btn-secondary{
+
+  background: var(--olive);
+  color: white;
+
+  padding: 12px 28px;
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+
+}
+
+.btn-secondary:hover{
+
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-deep);
+
+}
+
+/* ------------------------------
+   CARDS (Skeuomorphic)
+--------------------------------*/
+
+.card{
+
+  background: var(--cream-white);
+
+  padding: 24px;
+
+  border-radius: var(--radius);
+
+  box-shadow: var(--shadow-soft);
+
+  border: 1px solid var(--beige);
+
+  transition: var(--transition);
+}
+
+.card:hover{
+
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-deep);
+
+}
+
+/* ------------------------------
+   ICON STYLE
+--------------------------------*/
+
+.icon-shadow{
+
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2));
+
+}
+
+/* ------------------------------
+   SECTION SPACING
+--------------------------------*/
+
+.section{
+
+  padding: 80px 20px;
+
+}
+
+@media (max-width:768px){
+
+  .section{
+    padding: 60px 20px;
+  }
+
+}
+
+/* ------------------------------
+   HERO SECTION
+--------------------------------*/
+
+.hero{
+
+  background: linear-gradient(
+    rgba(249,243,232,0.9),
+    rgba(249,243,232,0.9)
+  );
+
+  padding:120px 20px;
+  text-align:center;
+
+}
+
+/* ------------------------------
+   FAQ ACCORDION
+--------------------------------*/
+
+.faq-item{
+
+  border-bottom:1px solid var(--beige);
+  padding:16px 0;
+
+}
+
+.faq-question{
+
+  font-weight:600;
+  cursor:pointer;
+
+}
+
+.faq-answer{
+
+  margin-top:10px;
+  color:var(--slate);
+
+}
+
+/* ------------------------------
+   GALLERY GRID
+--------------------------------*/
+
+.gallery{
+
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+
+}
+
+.gallery img{
+
+  width:100%;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-soft);
+
+}
+/* Floating animation */
+.floating-icon {
+  animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Different positions */
+
+.icon-0 { top: 10%; left: 8%; }
+.icon-1 { top: 20%; right: 12%; }
+.icon-2 { bottom: 20%; left: 15%; }
+.icon-3 { top: 60%; right: 20%; }
+.icon-4 { bottom: 10%; right: 8%; }
+.icon-5 { top: 35%; left: 5%; }
+.icon-6 { bottom: 30%; right: 25%; }
+.icon-7 { top: 15%; left: 35%; }
+.icon-8 { bottom: 15%; left: 40%; }
+.icon-9 { top: 55%; right: 40%; }
+/* Floating Animation */
+.floating-icon {
+  animation: float 10s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Random Positions */
+.icon-0 { top: 10%; left: 5%; }
+.icon-1 { top: 20%; right: 10%; }
+.icon-2 { top: 35%; left: 15%; }
+.icon-3 { top: 50%; right: 20%; }
+.icon-4 { bottom: 10%; left: 10%; }
+.icon-5 { bottom: 20%; right: 5%; }
+.icon-6 { top: 60%; left: 40%; }
+.icon-7 { bottom: 30%; right: 35%; }
+.icon-8 { top: 75%; left: 25%; }
+.icon-9 { bottom: 15%; right: 45%; }
